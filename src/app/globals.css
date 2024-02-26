@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+}
+
+@layer components {
+  /* Editor textarea */
+  .editor-textarea {
+    @apply w-full h-full resize-none bg-transparent text-ink font-mono text-sm leading-relaxed;
+    @apply outline-none border-none p-6;
+    tab-size: 2;
+    -moz-tab-size: 2;
+  }
+
+  .editor-textarea::placeholder {
+    @apply text-ink-tertiary;
+  }
+
+  /* Markdown prose styles */
+  .markdown-preview {
+    @apply p-6 overflow-y-auto h-full text-sm leading-relaxed;
+  }
+
+  .markdown-preview h1 {
+    @apply text-2xl font-bold text-ink mb-4 mt-0 pb-2 border-b border-surface-border;
+  }
+
+  .markdown-preview h2 {
+    @apply text-xl font-semibold text-ink mb-3 mt-6 pb-1 border-b border-surface-border;
+  }
+
+  .markdown-preview h3 {
+    @apply text-lg font-semibold text-ink mb-2 mt-5;
+  }
+
+  .markdown-preview h4 {
+    @apply text-base font-semibold text-ink mb-2 mt-4;
+  }
+
+  .markdown-preview p {
+    @apply mb-4 text-slate-700 leading-relaxed;
+  }
+
+  .markdown-preview a {
+    @apply text-brand-600 underline hover:text-brand-700 transition-colors;
+  }
+
+  .markdown-preview strong {
+    @apply font-semibold text-ink;
+  }
+
+  .markdown-preview em {
+    @apply italic;
+  }
+
+  .markdown-preview del {
+    @apply line-through text-ink-tertiary;
+  }
+
+  .markdown-preview code {
+    @apply bg-slate-100 text-brand-800 text-[0.8125rem] px-1.5 py-0.5 rounded font-mono;
+  }
+
+  .markdown-preview pre {
+    @apply bg-slate-900 text-slate-100 rounded-lg p-4 mb-4 overflow-x-auto;
+  }
+
+  .markdown-preview pre code {
+    @apply bg-transparent text-slate-100 p-0 rounded-none text-[0.8125rem];
+  }
+
+  .markdown-preview blockquote {
+    @apply border-l-4 border-brand-400 pl-4 py-1 my-4 text-ink-secondary italic bg-brand-50/30 rounded-r;
+  }
+
+  .markdown-preview ul {
+    @apply list-disc list-inside mb-4 space-y-1 text-slate-700;
+  }
+
+  .markdown-preview ol {
+    @apply list-decimal list-inside mb-4 space-y-1 text-slate-700;
+  }
+
+  .markdown-preview li {
+    @apply leading-relaxed;
+  }
+
+  .markdown-preview hr {
+    @apply my-6 border-surface-border;
+  }
+
+  .markdown-preview table {
+    @apply w-full border-collapse mb-4 text-sm;
+  }
+
+  .markdown-preview thead th {
+    @apply bg-surface-tertiary text-left px-3 py-2 font-semibold text-ink border border-surface-border;
+  }
+
+  .markdown-preview tbody td {
+    @apply px-3 py-2 border border-surface-border text-slate-700;
+  }
+
+  .markdown-preview tbody tr:nth-child(even) {
+    @apply bg-surface-secondary;
+  }
+
+  .markdown-preview img {
+    @apply rounded-lg max-w-full my-4;
+  }
+
+  .markdown-preview input[type="checkbox"] {
+    @apply mr-2 accent-brand-500;
+  }
+
+  /* Toolbar button */
+  .toolbar-btn {
+    @apply p-1.5 rounded-md text-ink-secondary hover:text-ink hover:bg-surface-tertiary;
+    @apply transition-all duration-150 ease-in-out;
+    @apply flex items-center justify-center;
+  }
+
+  .toolbar-btn:active {
+    @apply scale-95;
+  }
+
+  .toolbar-btn.active {
+    @apply text-brand-600 bg-brand-50;
+  }
+
+  /* Sidebar item */
+  .sidebar-item {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-md text-sm cursor-pointer;
+    @apply text-ink-secondary hover:text-ink hover:bg-surface-tertiary;
+    @apply transition-colors duration-150;
+  }
+
+  .sidebar-item.active {
+    @apply bg-brand-50 text-brand-700 font-medium;
+  }
+
+  /* Note card in list */
+  .note-card {
+    @apply px-3 py-2.5 rounded-lg cursor-pointer border border-transparent;
+    @apply hover:bg-surface-secondary transition-all duration-150;
+  }
+
+  .note-card.active {
+    @apply bg-brand-50 border-brand-200;
+  }
+
+  /* Panel borders */
+  .panel-border-r {
+    @apply border-r border-surface-border;
+  }
+
+  .panel-border-l {
+    @apply border-l border-surface-border;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
