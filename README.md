@@ -92,3 +92,26 @@ notehub/
 ## License
 
 MIT
+
+---
+
+## 🇫🇷 Français
+
+Application collaborative de prise de notes en Markdown construite avec Next.js, TypeScript et Tailwind CSS. Organisez vos pensées avec des dossiers, des tags et un puissant éditeur en vue fractionnée.
+
+### Fonctionnalités
+
+- **Éditeur Markdown** — Éditeur complet avec barre d'outils de formatage (gras, italique, titres, listes, blocs de code, liens)
+- **Aperçu en direct** — Rendu Markdown en temps réel avec support GitHub Flavored Markdown
+- **Vue fractionnée** — Éditez et prévisualisez côte à côte, ou en mode plein écran
+- **Organisation en dossiers** — Arborescence hiérarchique avec création, renommage et suppression
+- **Tags** — Ajoutez des tags colorés aux notes pour une catégorisation transversale
+- **Raccourcis clavier** — Ctrl+B (gras), Ctrl+I (italique), Ctrl+K (lien), Ctrl+E (code inline)
+- **Stockage persistant** — Notes et dossiers sauvegardés dans le localStorage via Zustand
+
+### Démarrage rapide
+
+```bash
+npm install
+npm run dev
+```
